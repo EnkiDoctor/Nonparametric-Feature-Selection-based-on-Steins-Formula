@@ -58,6 +58,16 @@ python sample_compare.py
 ```
 
 
+### Run Knockoff Experiments
+```bash
+cd Sec5_3_knockoff_experiments
+python sample_compare.py
+```
+
+Section 5.3 compares Proposed-CSO (known rank), Proposed-CSO-Peak (estimated rank), and OLS-SDP for Cases 1–3 under the identity and AR(1) designs. For a short run, use `python sample_compare.py --design iso --case 1 --n 1000 --reps 2`. The script writes a CSV to standard output with mean power, mean false discovery proportion (empirical FDR), and their Monte Carlo standard errors.
+
+To include Lasso-MVR or DeepPINK-MVR, pass `--mvr-statistics MODULE:FUNCTION` for an importable function that takes `(X, Xk_mvr, y)` and returns a mapping from method names to signed feature statistics. Supply one length-`p` vector per method, or a matrix with one vector per row. The script applies knockoff+ to each row and averages power and FDP within each data set before summarizing across data sets.
+
 ### Run t-Distribution Experiments
 ```bash
 cd Supp_high_dimension_t_experiments
